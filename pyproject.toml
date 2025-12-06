@@ -1,0 +1,20 @@
+[project]
+name = "img-auto-opt"
+version = "0.1.0"
+description = "自动监测目录下 PNG 文件变化并转换为 WebP 格式"
+requires-python = ">=3.8"
+dependencies = [
+    "watchdog>=3.0.0",
+    "Pillow>=10.0.0",
+]
+
+[project.scripts]
+png-to-webp = "png_to_webp_watcher:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
